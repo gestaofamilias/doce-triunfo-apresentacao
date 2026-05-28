@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doce Triunfo — Nova Identidade Visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=Montserrat:wght@100;200;300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & BASE ─────────────────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:#0D0600;color:#FFF8E7;font-family:'Montserrat',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ─── VARIABLES ────────────────────────────────────────────────── */
+:root{
+  --dark:       #0D0600;
+  --dark2:      #1A0A00;
+  --brown:      #3D1A00;
+  --caramel:    #6B3410;
+  --sienna:     #8B4513;
+  --gold:       #C9850A;
+  --gold2:      #D4A017;
+  --amber:      #F2C94C;
+  --cream:      #FFF8E7;
+  --muted:      rgba(255,248,231,0.55);
+  --glow:       rgba(201,133,10,0.45);
+  --glow2:      rgba(242,201,76,0.25);
+}
+
+/* ─── KEYFRAMES ────────────────────────────────────────────────── */
+@keyframes slideUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes lineGrow{from{width:0}to{width:100%}}
+@keyframes goldShimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 15px var(--glow))}50%{filter:drop-shadow(0 0 45px var(--glow)) drop-shadow(0 0 80px var(--glow2))}}
+@keyframes scrollBob{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(0.5);opacity:0.3}}
+@keyframes rotateSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes particleRise{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:1}85%{opacity:0.6}100%{transform:translateY(-110vh) scale(0);opacity:0}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.6)}to{opacity:1;transform:scale(1)}}
+@keyframes barRetract{to{height:0}}
+@keyframes counterUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── GOLD TEXT ─────────────────────────────────────────────────── */
+.gold-text{
+  background:linear-gradient(90deg,#7A4E00,#F2C94C,#C9850A,#FFE566,#7A4E00);
+  background-size:300% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:goldShimmer 5s linear infinite;
+}
+.gold-solid{color:var(--amber)}
+
+/* ─── REVEAL ON SCROLL ──────────────────────────────────────────── */
+.rev{opacity:0;transform:translateY(50px);transition:opacity .9s ease,transform .9s ease}
+.rev.on{opacity:1;transform:translateY(0)}
+.rev.d1{transition-delay:.1s}.rev.d2{transition-delay:.2s}.rev.d3{transition-delay:.3s}
+.rev.d4{transition-delay:.4s}.rev.d5{transition-delay:.5s}.rev.d6{transition-delay:.6s}
+.rev-scale{opacity:0;transform:scale(0.75);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.16,1,.3,1)}
+.rev-scale.on{opacity:1;transform:scale(1)}
+
+/* ─── DOT NAV ───────────────────────────────────────────────────── */
+#dotNav{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;gap:12px}
+#dotNav a{width:7px;height:7px;border-radius:50%;background:rgba(255,248,231,.25);border:1px solid rgba(201,133,10,.35);display:block;cursor:pointer;text-decoration:none;transition:all .3s ease;position:relative}
+#dotNav a::after{content:attr(data-lbl);position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:9px;letter-spacing:2.5px;color:var(--amber);opacity:0;pointer-events:none;transition:opacity .25s}
+#dotNav a:hover::after{opacity:1}
+#dotNav a.active{background:var(--amber);box-shadow:0 0 14px var(--glow);transform:scale(1.6)}
+
+/* ─── SECTION BASE ──────────────────────────────────────────────── */
+.sec{min-height:100vh;position:relative;overflow:hidden}
+.wrap{max-width:1320px;margin:0 auto;padding:0 70px}
+.sec-pad{padding:130px 70px}
+.gold-rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:36px 0}
+.eyebrow{font-size:10px;letter-spacing:8px;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,66px);font-weight:700;color:var(--cream);line-height:1.1}
+
+/* ══════════════════════════════════════════════════════════════════
+   SECTION 1 — HERO / ABERTURA
+══════════════════════════════════════════════════════════════════ */
+#abertura{
+  height:100vh;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 30% 60%,rgba(201,133,10,.18),transparent 65%),
+             linear-gradient(160deg,#1A0800 0%,#0D0600 60%);
+}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-over{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,6,0,.25) 0%,rgba(13,6,0,.6) 55%,rgba(13,6,0,.9) 100%);z-index:1}
+.cine-bar{position:absolute;left:0;right:0;background:#000;z-index:2;animation:barRetract .1ms linear 2.5s forwards}
+.cine-bar.top{top:0;height:13vh;animation:barRetract 1.6s cubic-bezier(.76,0,.24,1) 0.8s forwards}
+.cine-bar.bot{bottom:0;height:13vh;animation:barRetract 1.6s cubic-bezier(.76,0,.24,1) 0.8s forwards}
+
+.hero-cnt{position:relative;z-index:3;text-align:center;padding:0 40px;margin-bottom:26vh}
+.hero-pre{font-size:10px;letter-spacing:9px;text-transform:uppercase;color:var(--amber);margin-bottom:32px;opacity:0;animation:fadeIn 1s ease 2s forwards}
+.hero-logo-img{width:clamp(280px,40vw,560px);max-width:90vw;opacity:0;transform:scale(0.82) translateY(20px);animation:heroLogoIn 1.4s cubic-bezier(.16,1,.3,1) .5s forwards;filter:drop-shadow(0 0 40px rgba(201,133,10,.55)) drop-shadow(0 0 80px rgba(242,201,76,.2));margin-bottom:20px}
+@keyframes heroLogoIn{to{opacity:1;transform:scale(1) translateY(0)}}
+.hero-divider{max-width:280px;height:1px;background:linear-gradient(90deg,transparent,var(--amber),transparent);margin:0 auto 24px;width:0;animation:lineGrow 1.4s ease 2s forwards}
+.hero-sub{font-size:clamp(11px,1.4vw,14px);letter-spacing:6px;text-transform:uppercase;color:rgba(255,248,231,.8);margin-bottom:10px;opacity:0;animation:fadeIn 1s ease 2.3s forwards}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(20px,3vw,30px);color:var(--amber);opacity:0;animation:fadeIn 1s ease 2.6s forwards}
+
+.scroll-ind{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%);z-index:3;text-align:center;opacity:0;animation:fadeIn 1s ease 3.2s forwards}
+.scroll-ind span{display:block;font-size:8px;letter-spacing:5px;color:var(--amber);margin-bottom:12px}
+.scroll-line{width:1px;height:55px;background:linear-gradient(to bottom,var(--amber),transparent);margin:0 auto;animation:scrollBob 2.2s ease-in-out infinite}
+
+/* ══════════════════════════════════════════════════════════════════
+   SECTION 2 — MANIFESTO
+══════════════════════════════════════════════════════════════════ */
+#manifesto{display:flex;align-items:center;justify-content:center;background:var(--dark);padding:120px 60px}
+.manifesto-canvas{position:absolute;inset:0;pointer-events:none}
+.manifesto-cnt{max-width:860px;text-align:center;position:relative;z-index:1}
+.manifesto-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4.5vw,56px);font-weight:300;line-height:1.5;color:var(--cream);margin:30px 0}
+.manifesto-quote em{font-style:italic;color:var(--amber)}
+.manifesto-body{font-size:clamp(13px,1.6vw,16px);font-weight:300;line-height:2.1;color:var(--muted);max-width:680px;margin:0 auto}
+
+/* ══════════════════════════════════════════════════════════════════
+   SECTION 3 — LOGO REVEAL
+══════════════════════════════════════════════════════════════════ */
+#logo{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--dark2);padding:120px 60px}
+.logo-mark-wrap{margin-bottom:40px}
+.logo-mark-svg{width:190px;height:190px;color:var(--gold2);animation:glowPulse 3.5s ease-in-out infinite}
+.logo-wordmark{text-align:center;margin-bottom:90px}
+.logo-wordmark .lw-doce{display:block;font-family:'Playfair Display',serif;font-size:clamp(44px,6vw,72px);font-weight:700;letter-spacing:14px;text-transform:uppercase}
+.logo-wordmark .lw-triunfo{display:block;font-family:'Playfair Display',serif;font-size:clamp(44px,6vw,72px);font-weight:800;letter-spacing:14px;text-transform:uppercase;color:var(--cream)}
+.logo-wordmark .lw-tag{display:block;font-size:10px;letter-spacing:10px;color:var(--amber);text-transform:uppercase;margin-top:14px}
+
+.logo-vars{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:1100px;width:100%;margin-top:20px}
+.logo-var-card{padding:50px 30px;text-align:center;border:1px solid rgba(201,133,10,.2);transition:border-color .3s;position:relative;overflow:hidden}
+.logo-var-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,133,10,.04),transparent);pointer-events:none}
+.logo-var-card:hover{border-color:var(--amber)}
+.logo-var-card.on-cream{background:var(--cream)}
+.logo-var-card.on-brown{background:var(--brown)}
+.logo-var-label{font-size:9px;letter-spacing:5px;text-transform:uppercase;margin-top:24px;color:var(--muted)}
+.logo-var-card.on-cream .logo-var-label{color:rgba(61,26,0,.5)}
+
+/* ══════════════════════════════════════════════════════════════════
+   SECTION 4 — IDENTIDADE VISUAL (Cores + Tipografia)
+══════════════════════════════════════════════════════════════════ */
+#identidade{background:#0F0700;padding:130px 70px}
+
+/* Palette */
+.palette-row{display:flex;height:260px;margin:60px 0 90px;gap:0}
+.swatch{flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;cursor:default;transition:flex .5s ease}
+.swatch:hover{flex:2.4}
+.swatch-name{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+.swatch-hex{font-size:10px;font-family:'Courier New',monospace;opacity:.65}
+.swatch-role{font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:.5;margin-top:2px}
+.sw1{background:#0D0600;color:var(--cream)}
+.sw2{background:#3D1A00;color:var(--cream)}
+.sw3{background:#6B3410;color:var(--cream)}
+.sw4{background:#C9850A;color:#0D0600}
+.sw5{background:#F2C94C;color:#0D0600}
+.sw6{background:#FFF8E7;color:#3D1A00;border:1px solid rgba(61,26,0,.15)}
+
+/* Typography */
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.font-card{padding:48px;border:1px solid rgba(201,133,10,.15)}
+.font-specimen{font-size:clamp(60px,7vw,90px);font-weight:700;color:var(--cream);line-height:1;margin-bottom:16px}
+.font-specimen.cormorant{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300}
+.font-alpha{font-size:13px;letter-spacing:3px;color:var(--muted);line-height:2.2;word-break:break-all}
+.font-meta{margin-top:26px;padding-top:20px;border-top:1px solid rgba(201,133,10,.18)}
+.font-meta-name{font-size:10px;letter-spacing:5px;color:var(--amber);text-transform:uppercase}
+.font-meta-use{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* ══════════════════════════════════════════════════════════════════
+   SECTION 5 — EMBALAGENS
+══════════════════════════════════════════════════════════════════ */
+#embalagens{background:linear-gradient(135deg,#1A0800 0%,#0D0600 55%,#250E00 100%);padding:130px 70px}
+.emb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:60px;margin-top:80px;align-items:end}
+.emb-full{text-align:center;margin-top:70px}
+.emb-full img{width:100%;max-width:1100px;height:auto;display:block;margin:0 auto;border:1px solid rgba(201,133,10,.2);transition:border-color .4s}
+.emb-full img:hover{border-color:rgba(201,133,10,.5)}
+.emb-item{text-align:center}
+.emb-label-title{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--amber);margin-top:30px;margin-bottom:6px}
+.emb-label-desc{font-size:12px;color:var(--muted)}
+
+/* 3D Box */
+.box-scene{perspective:700px;cursor:pointer}
+.box-3d{width:170px;height:170px;margin:0 auto;position:relative;transform-style:preserve-3d;transform:rotateX(16deg) rotateY(-28deg);transition:transform .7s ease}
+.box-scene:hover .box-3d{transform:rotateX(12deg) rotateY(-10deg) translateY(-18px)}
+.box-face{position:absolute;border:1px solid rgba(201,133,10,.4)}
+.bf-front{width:170px;height:170px;background:var(--brown);transform:translateZ(85px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.bf-right{width:85px;height:170px;background:#2A1200;left:170px;transform-origin:left center;transform:rotateY(90deg)}
+.bf-top{width:170px;height:85px;background:#4D2500;transform-origin:bottom center;transform:rotateX(90deg)}
+.box-brand{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--amber);letter-spacing:3px;text-align:center}
+.box-sub{font-size:7px;letter-spacing:4px;color:rgba(255,248,231,.45);text-transform:uppercase}
+.box-rule{width:50px;height:1px;background:var(--gold);margin:0 auto}
+
+/* Paper Bag */
+.bag-wrap{width:130px;margin:0 auto;position:relative;padding-top:38px}
+.bag-handle{width:60px;height:38px;border:2.5px solid var(--caramel);border-bottom:none;border-radius:30px 30px 0 0;position:absolute;top:0;left:50%;transform:translateX(-50%)}
+.bag-body{width:130px;height:170px;background:var(--cream);border-radius:3px 3px 6px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:10px 12px 40px rgba(0,0,0,.6),inset 0 0 0 1px rgba(61,26,0,.1)}
+.bag-fold{width:130px;height:18px;background:#EEE3CE;margin-bottom:-4px;border-radius:3px 3px 0 0;border-bottom:1px solid rgba(61,26,0,.1)}
+.bag-logo{font-family:'Playfair Display',serif;font-weight:700;font-size:14px;color:var(--brown);letter-spacing:3px;text-align:center}
+.bag-logo-sub{font-size:7px;letter-spacing:4px;color:var(--caramel);text-transform:uppercase}
+
+/* Sticker Round */
+.sticker{width:130px;height:130px;border-radius:50%;background:var(--dark);border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;position:relative;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.sticker::after{content:'';position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(201,133,10,.35)}
+.sticker-brand{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--amber);letter-spacing:3px;text-align:center}
+.sticker-tagline{font-size:7px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:3px}
+
+/* ══════════════════════════════════════════════════════════════════
+   SECTION 6 — CARDÁPIO
+══════════════════════════════════════════════════════════════════ */
+@keyframes cdpFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-22px) rotate(1deg)}}
+@keyframes cdpReveal{from{opacity:0;transform:perspective(900px) rotateY(25deg) scale(0.85)}to{opacity:1;transform:perspective(900px) rotateY(0deg) scale(1)}}
+@keyframes cdpGlow{0%,100%{box-shadow:0 0 40px rgba(201,133,10,.3),0 30px 80px rgba(0,0,0,.7)}50%{box-shadow:0 0 80px rgba(242,201,76,.5),0 0 140px rgba(201,133,10,.25),0 30px 80px rgba(0,0,0,.7)}}
+@keyframes cdpParticle{0%{transform:translateY(0) scale(1);opacity:0}15%{opacity:1}85%{opacity:.6}100%{transform:translateY(-280px) scale(0);opacity:0}}
+@keyframes cornerPulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+.cardapio-sec{background:radial-gradient(ellipse at 50% 80%,#1A0800 0%,#0A0500 60%)}
+.cardapio-bg-glow{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(201,133,10,.18),transparent 70%);pointer-events:none}
+
+.cardapio-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 0 50px;z-index:1}
+
+/* Partículas */
+.cdp-particle{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--amber);animation:cdpParticle linear infinite}
+.cdp-p1{left:20%;bottom:10%;animation-duration:4s;animation-delay:0s;width:3px;height:3px}
+.cdp-p2{left:75%;bottom:15%;animation-duration:5.5s;animation-delay:1.2s;width:2px;height:2px}
+.cdp-p3{left:40%;bottom:5%;animation-duration:3.8s;animation-delay:2s}
+.cdp-p4{left:60%;bottom:20%;animation-duration:6s;animation-delay:.5s;width:2px;height:2px}
+
+/* Moldura */
+.cdp-frame{position:relative;padding:14px;display:inline-block}
+.cdp-corner{position:absolute;width:22px;height:22px;border-color:var(--amber);border-style:solid;animation:cornerPulse 2.5s ease-in-out infinite}
+.cdp-tl{top:0;left:0;border-width:2px 0 0 2px}
+.cdp-tr{top:0;right:0;border-width:2px 2px 0 0;animation-delay:.6s}
+.cdp-bl{bottom:0;left:0;border-width:0 0 2px 2px;animation-delay:1.2s}
+.cdp-br{bottom:0;right:0;border-width:0 2px 2px 0;animation-delay:1.8s}
+
+/* Imagem */
+.cdp-img{display:block;max-width:min(820px,88vw);height:auto;border-radius:2px;opacity:0;transform:perspective(900px) rotateY(25deg) scale(0.85);transition:none}
+.cdp-img.cdp-on{animation:cdpReveal 1.4s cubic-bezier(.16,1,.3,1) forwards,cdpFloat 6s ease-in-out 1.4s infinite,cdpGlow 3.5s ease-in-out 1.4s infinite}
+
+.cdp-caption{font-size:9px;letter-spacing:6px;color:var(--muted);text-transform:uppercase;margin-top:32px;opacity:0;transition:opacity .8s ease 1.6s}
+.cdp-img.cdp-on~.cdp-caption{opacity:1}
+.pap-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:80px;align-items:start}
+
+/* Business Card */
+.bc-scene{perspective:1000px}
+.bc{width:340px;height:195px;position:relative;transform-style:preserve-3d;transform:rotateX(8deg) rotateY(-18deg);transition:transform .8s ease;cursor:pointer;margin-bottom:20px}
+.bc:hover{transform:rotateX(4deg) rotateY(4deg)}
+.bc-face{position:absolute;inset:0;border-radius:5px;padding:28px;backface-visibility:hidden}
+.bc-front{background:var(--dark);border:1px solid rgba(201,133,10,.3);display:flex;flex-direction:column;justify-content:space-between}
+.bc-logo-text{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;letter-spacing:4px}
+.bc-rule{width:40px;height:1px;background:var(--gold);margin:10px 0}
+.bc-person{font-size:14px;font-weight:500;color:var(--cream);letter-spacing:2px}
+.bc-role{font-size:9px;letter-spacing:3px;color:var(--amber);text-transform:uppercase;margin-top:3px}
+.bc-contact{font-size:10px;color:var(--muted);line-height:1.9}
+.bc-back{background:var(--brown);transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;border:1px solid rgba(201,133,10,.3)}
+.bc-note{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--amber)}
+
+/* Menu mockup */
+.menu-wrap{display:flex;justify-content:center}
+.menu{width:240px;background:var(--cream);padding:36px 28px;box-shadow:20px 24px 60px rgba(0,0,0,.6)}
+.menu-header{text-align:center;border-bottom:1px solid var(--gold);padding-bottom:18px;margin-bottom:16px}
+.menu-brand{font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--brown);letter-spacing:3px;display:block}
+.menu-brand-sub{font-size:7px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-top:4px;display:block}
+.menu-sec{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin:14px 0 8px}
+.mi{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dotted rgba(61,26,0,.15)}
+.mi:last-child{border-bottom:none}
+.mi-name{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--brown)}
+.mi-price{font-size:11px;font-weight:600;color:var(--gold)}
+.menu-footer{text-align:center;margin-top:18px;border-top:1px solid var(--gold);padding-top:14px}
+.menu-footer span{font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(61,26,0,.4)}
+
+/* Cup sleeve illustration */
+.cup-area{margin-top:40px;text-align:center}
+.cup{width:90px;height:130px;margin:0 auto;background:linear-gradient(180deg,#FFF8E7 0%,#EEE3CE 100%);clip-path:polygon(10% 0%,90% 0%,100% 100%,0% 100%);position:relative;display:flex;align-items:center;justify-content:center;box-shadow:5px 8px 20px rgba(0,0,0,.4)}
+.cup::before{content:'';position:absolute;top:0;left:0;right:0;height:18px;background:var(--brown);clip-path:polygon(5% 0%,95% 0%,100% 100%,0% 100%)}
+.cup-text{font-family:'Playfair Display',serif;font-size:9px;font-weight:700;color:var(--brown);letter-spacing:2px;text-align:center;margin-top:10px}
+
+/* ══════════════════════════════════════════════════════════════════
+   SECTION 7 — SOCIAL MEDIA
+══════════════════════════════════════════════════════════════════ */
+#social{background:var(--dark);padding:130px 70px}
+.social-layout{display:grid;grid-template-columns:320px 1fr;gap:80px;margin-top:80px;align-items:start}
+
+/* Phone frame */
+.phone{width:280px;background:#0F0F0F;border-radius:40px;padding:14px;box-shadow:0 35px 90px rgba(0,0,0,.75),0 0 0 1.5px #2A2A2A;flex-shrink:0}
+.phone-notch{width:72px;height:20px;background:#0F0F0F;border-radius:0 0 12px 12px;margin:0 auto 10px;position:relative;z-index:2}
+.phone-screen{background:#FAFAFA;border-radius:28px;overflow:hidden;min-height:520px}
+
+/* Instagram UI inside phone */
+.ig-top{background:#fff;padding:10px 14px;display:flex;align-items:center;gap:9px;border-bottom:1px solid #f0f0f0}
+.ig-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--brown),var(--amber));flex-shrink:0}
+.ig-handle{font-size:11px;font-weight:600;color:#111;font-family:-apple-system,sans-serif}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.ig-post{aspect-ratio:1;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.ig-p1{background:linear-gradient(135deg,#3D1A00,#C9850A)}
+.ig-p2{background:linear-gradient(160deg,#1A0800,#F2C94C)}
+.ig-p3{background:var(--brown)}
+.ig-p4{background:linear-gradient(135deg,#6B3410,#0D0600)}
+.ig-p5{background:linear-gradient(135deg,#C9850A,#3D1A00)}
+.ig-p6{background:var(--cream)}
+.ig-p7{background:linear-gradient(135deg,#0D0600,#6B3410)}
+.ig-p8{background:linear-gradient(160deg,#F2C94C,#8B4513)}
+.ig-p9{background:linear-gradient(135deg,#3D1A00,#F2C94C)}
+.ig-post-lbl{font-family:'Playfair Display',serif;font-size:9px;color:rgba(255,255,255,.8);letter-spacing:1px;text-align:center;padding:4px}
+.ig-p6 .ig-post-lbl{color:var(--brown)}
+
+/* Social post cards */
+.social-posts{display:flex;flex-direction:column;gap:28px}
+.post-card{border:1px solid rgba(201,133,10,.2);overflow:hidden;transition:border-color .3s}
+.post-card:hover{border-color:rgba(201,133,10,.5)}
+.post-img{height:190px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.post-img-1{background:linear-gradient(135deg,#1A0800 30%,#C9850A)}
+.post-img-2{background:linear-gradient(160deg,#3D1A00,#F2C94C 140%)}
+.post-img-txt{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--cream);letter-spacing:3px;text-align:center;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.post-img-sub{font-size:9px;letter-spacing:4px;color:var(--amber);text-transform:uppercase;text-align:center;margin-top:6px}
+.post-cap{padding:18px 20px;background:rgba(26,10,0,.85)}
+.post-cap p{font-size:12px;color:var(--cream);line-height:1.9}
+.post-tags{font-size:11px;color:var(--amber);margin-top:8px}
+.post-format{position:absolute;top:10px;right:10px;font-size:8px;letter-spacing:3px;color:rgba(255,255,255,.6);text-transform:uppercase;background:rgba(0,0,0,.4);padding:3px 8px;border-radius:2px}
+
+/* ══════════════════════════════════════════════════════════════════
+   SECTION 8 — iFOOD & DELIVERY
+══════════════════════════════════════════════════════════════════ */
+#ifood{background:linear-gradient(180deg,#0D0600,#1A0800);padding:130px 70px}
+.ifood-layout{display:grid;grid-template-columns:320px 1fr;gap:80px;margin-top:80px;align-items:center}
+
+/* iFood phone */
+.ifood-app-screen{background:#fff;border-radius:28px;overflow:hidden;min-height:520px}
+.ifood-hdr{background:#EA1D2C;padding:18px 16px 14px}
+.ifood-hdr-logo{font-family:-apple-system,sans-serif;font-weight:900;font-size:22px;color:#fff;letter-spacing:-1px}
+.ifood-hdr-sub{font-size:10px;color:rgba(255,255,255,.7);margin-top:2px;font-family:-apple-system,sans-serif}
+.ifood-search{margin:14px;background:#f5f5f5;border-radius:8px;padding:10px 14px;font-family:-apple-system,sans-serif;font-size:11px;color:#999;display:flex;align-items:center;gap:8px}
+.ifood-search::before{content:'🔍';font-size:13px}
+.ifood-card{margin:0 14px 14px;border:1px solid #eee;border-radius:10px;overflow:hidden;cursor:pointer;transition:box-shadow .3s}
+.ifood-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.ifood-banner{height:110px;background:linear-gradient(135deg,#3D1A00,#1A0800);display:flex;align-items:center;justify-content:center}
+.ifood-banner-txt{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--amber);letter-spacing:4px}
+.ifood-info{padding:12px 14px;background:#fff}
+.ifood-name{font-weight:700;font-size:14px;color:#222;font-family:-apple-system,sans-serif}
+.ifood-meta{font-size:11px;color:#888;margin-top:3px;font-family:-apple-system,sans-serif}
+.ifood-rating{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#333;font-family:-apple-system,sans-serif;margin-top:6px}
+.ifood-rating::before{content:'★';color:#f5a623}
+.ifood-cats{display:flex;gap:8px;padding:14px;overflow-x:auto}
+.ifood-cat{background:#fff5e6;border-radius:20px;padding:6px 14px;font-size:10px;font-family:-apple-system,sans-serif;color:#C9850A;font-weight:600;white-space:nowrap}
+
+/* Delivery info */
+.delivery-info{display:flex;flex-direction:column;gap:32px}
+.delivery-row{display:flex;align-items:center;gap:24px}
+.delivery-icon{width:76px;height:76px;flex-shrink:0;border:1px solid var(--gold);background:var(--brown);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.delivery-icon span{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--amber);letter-spacing:1px;text-align:center}
+.delivery-text h4{font-size:14px;font-weight:600;letter-spacing:2px;color:var(--cream);margin-bottom:6px}
+.delivery-text p{font-size:12px;color:var(--muted);line-height:1.8}
+
+/* ══════════════════════════════════════════════════════════════════
+   SECTION 9 — AMBIENTE & FACHADA
+══════════════════════════════════════════════════════════════════ */
+#ambiente{background:var(--dark2);padding:130px 70px}
+.amb-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:50px;margin-top:80px;align-items:start}
+
+/* Storefront CSS illustration */
+.facade{height:380px;background:linear-gradient(180deg,#6BAED6 0%,#9ECAE1 45%,#888 45%,#777 55%,#EEE3CE 55%,#DDD4BA 100%);border-radius:4px;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.facade-building{position:absolute;bottom:0;left:0;right:0;height:50%;background:#F5EDD6}
+.facade-wall-detail{position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(180deg,#F5EDD6,#E8D9B5)}
+.facade-awning{position:absolute;bottom:48%;left:5%;right:5%;height:28px;background:var(--dark);border-radius:2px 2px 0 0;z-index:3}
+.facade-awning-stripe{position:absolute;bottom:48%;left:5%;right:5%;height:8px;background:repeating-linear-gradient(90deg,var(--dark) 0,var(--dark) 20px,var(--amber) 20px,var(--amber) 40px);border-radius:2px 2px 0 0;z-index:4}
+.facade-sign{position:absolute;top:10%;left:50%;transform:translateX(-50%);background:var(--dark);padding:12px 36px;z-index:5;white-space:nowrap}
+.facade-sign::before{content:'';position:absolute;inset:4px;border:1px solid rgba(201,133,10,.3)}
+.facade-sign-txt{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;letter-spacing:7px;color:var(--amber)}
+.facade-window{position:absolute;width:80px;height:100px;background:rgba(173,216,230,.7);bottom:50%;border:2px solid #DDD4BA;z-index:3}
+.facade-window.wl{left:12%}
+.facade-window.wr{right:12%}
+.facade-door{position:absolute;width:54px;height:90px;background:var(--brown);bottom:50%;left:50%;transform:translateX(-50%);border:2px solid #DDD4BA;z-index:3;border-radius:1px}
+.facade-door-handle{width:8px;height:8px;border-radius:50%;background:var(--amber);position:absolute;right:8px;top:45%}
+
+/* Application list */
+.app-list{display:flex;flex-direction:column;gap:20px}
+.app-item{display:flex;align-items:center;gap:18px;padding:20px;border:1px solid rgba(201,133,10,.15);transition:border-color .3s}
+.app-item:hover{border-color:rgba(201,133,10,.4)}
+.app-dot{width:10px;height:10px;border-radius:50%;background:var(--amber);flex-shrink:0;box-shadow:0 0 10px var(--glow)}
+.app-text h5{font-size:12px;font-weight:600;letter-spacing:2px;color:var(--cream);margin-bottom:4px}
+.app-text p{font-size:11px;color:var(--muted)}
+
+/* ══════════════════════════════════════════════════════════════════
+   SECTION 10 — ENCERRAMENTO
+══════════════════════════════════════════════════════════════════ */
+#encerramento{display:flex;align-items:center;justify-content:center;background:var(--dark);min-height:100vh}
+.enc-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,133,10,.18) 0%,rgba(242,201,76,.06) 40%,transparent 70%)}
+.enc-cnt{text-align:center;position:relative;z-index:1;padding:60px}
+.enc-logo-wrap{margin-bottom:50px}
+.enc-logo-svg{width:140px;height:140px;color:var(--gold2);animation:glowPulse 3.5s ease-in-out infinite}
+.enc-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5.5vw,72px);font-weight:300;font-style:italic;color:var(--cream);margin-bottom:14px;line-height:1.2}
+.enc-sub{font-size:10px;letter-spacing:9px;color:var(--amber);text-transform:uppercase;margin-bottom:56px}
+.enc-divider{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 56px}
+.contacts{display:flex;gap:56px;justify-content:center;flex-wrap:wrap}
+.contact-item{text-align:center}
+.contact-lbl{font-size:8px;letter-spacing:5px;color:var(--amber);text-transform:uppercase;margin-bottom:8px}
+.contact-val{font-size:14px;color:var(--cream);font-weight:300}
+.copyright{position:absolute;bottom:36px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:3px;color:rgba(255,248,231,.2)}
+
+/* ─── STATS BAR (inside hero bottom) ────────────────────────────── */
+.stats-bar{position:absolute;bottom:16vh;left:0;right:0;z-index:3;display:flex;justify-content:center;gap:70px;opacity:0;animation:fadeIn 1s ease 3.5s forwards}
+.stat-item{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--amber);line-height:1}
+.stat-lbl{font-size:8px;letter-spacing:4px;color:rgba(255,248,231,.5);text-transform:uppercase;margin-top:4px}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+@media(max-width:1100px){
+  .logo-vars{grid-template-columns:1fr 1fr}
+  .palette-row{flex-wrap:wrap;height:auto}
+  .swatch{flex:none;width:50%;height:120px}
+  .type-grid{grid-template-columns:1fr}
+  .emb-grid{grid-template-columns:1fr}
+  .pap-grid{grid-template-columns:1fr}
+  .social-layout{grid-template-columns:1fr}
+  .ifood-layout{grid-template-columns:1fr}
+  .amb-layout{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  #dotNav{display:none}
+  .sec-pad{padding:90px 30px}
+  .emb-grid{grid-template-columns:1fr}
+  .contacts{flex-direction:column;gap:30px}
+  .stats-bar{gap:30px}
+  .stat-num{font-size:26px}
+  .hero-logo-img{width:clamp(220px,70vw,420px)}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── DOT NAVIGATION ──────────────────────────────────────────── -->
+<nav id="dotNav">
+  <a href="#abertura"    data-lbl="ABERTURA"   class="active"></a>
+  <a href="#manifesto"   data-lbl="MANIFESTO"             ></a>
+  <a href="#identidade"  data-lbl="CORES"                 ></a>
+  <a href="#embalagens"  data-lbl="EMBALAGENS"            ></a>
+  <a href="#papelaria"   data-lbl="PAPELARIA"             ></a>
+  <a href="#social"      data-lbl="SOCIAL"                ></a>
+  <a href="#ifood"       data-lbl="iFOOD"                 ></a>
+  <a href="#ambiente"    data-lbl="FACHADA"               ></a>
+  <a href="#encerramento" data-lbl="FIM"                  ></a>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 1 — ABERTURA
+══════════════════════════════════════════════════════════════════ -->
+<section id="abertura" class="sec">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="fachada.mp4" type="video/mp4">
+  </video>
+  <div class="cine-bar top"></div>
+  <div class="cine-bar bot"></div>
+  <div class="hero-over"></div>
+
+  <div class="hero-cnt">
+    <p class="hero-pre">Apresentando a nova identidade visual</p>
+    <img class="hero-logo-img" src="LOGOTIPO SEM FUNDO - DOCE TRIUNFO.png" alt="Doce Triunfo">
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Confeitaria Artesanal &nbsp;·&nbsp; Premium &nbsp;·&nbsp; 2024</p>
+    <p class="hero-tagline">Onde cada detalhe conta uma história</p>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">8+</div><div class="stat-lbl">Anos de história</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-lbl">Artesanal</div></div>
+    <div class="stat-item"><div class="stat-num">★ 4.9</div><div class="stat-lbl">Avaliação iFood</div></div>
+  </div>
+
+  <div class="scroll-ind">
+    <span>DESCOBRIR</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 2 — MANIFESTO
+══════════════════════════════════════════════════════════════════ -->
+<section id="manifesto" class="sec" style="display:flex;align-items:center;justify-content:center;background:var(--dark);padding:120px 60px">
+  <canvas class="manifesto-canvas" id="particleCanvas"></canvas>
+
+  <div class="manifesto-cnt">
+    <p class="eyebrow rev">A Essência da Marca</p>
+    <div class="gold-rule rev d1" style="max-width:60px;margin:0 auto 30px"></div>
+    <blockquote class="manifesto-quote rev d2">
+      "Doce Triunfo não é apenas uma confeitaria.<br>
+      É uma <em>experiência sensorial</em>,<br>
+      uma celebração do <em>sabor artesanal</em>."
+    </blockquote>
+    <div class="gold-rule rev d3" style="max-width:60px;margin:0 auto 30px"></div>
+    <p class="manifesto-body rev d4">
+      Com uma nova identidade visual que reflete nossa essência premium, combinamos a tradição
+      da confeitaria artesanal com uma estética contemporânea e sofisticada. Cada ponto de
+      contato com a marca foi cuidadosamente pensado para transmitir excelência, elegância
+      e o prazer único dos nossos produtos — do primeiro olhar à última mordida.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 4 — IDENTIDADE VISUAL
+══════════════════════════════════════════════════════════════════ -->
+<section id="identidade" class="sec sec-pad" style="background:#0F0700">
+  <p class="eyebrow rev">Identidade Visual</p>
+  <h2 class="sec-title rev d1">Paleta de Cores</h2>
+
+  <div class="palette-row rev d2">
+    <div class="swatch sw1"><span class="swatch-name">Marrom Noturno</span><span class="swatch-hex">#0D0600</span><span class="swatch-role">Background</span></div>
+    <div class="swatch sw2"><span class="swatch-name">Marrom Profundo</span><span class="swatch-hex">#3D1A00</span><span class="swatch-role">Primária</span></div>
+    <div class="swatch sw3"><span class="swatch-name">Mogno</span><span class="swatch-hex">#6B3410</span><span class="swatch-role">Secundária</span></div>
+    <div class="swatch sw4"><span class="swatch-name">Dourado</span><span class="swatch-hex">#C9850A</span><span class="swatch-role">Acento</span></div>
+    <div class="swatch sw5"><span class="swatch-name">Âmbar</span><span class="swatch-hex">#F2C94C</span><span class="swatch-role">Destaque</span></div>
+    <div class="swatch sw6"><span class="swatch-name">Creme</span><span class="swatch-hex">#FFF8E7</span><span class="swatch-role">Texto / Fundo</span></div>
+  </div>
+
+  <h2 class="sec-title rev" style="margin-bottom:50px">Tipografia</h2>
+  <div class="type-grid">
+    <div class="font-card rev d1">
+      <div class="font-specimen" style="font-family:'Playfair Display',serif">Aa</div>
+      <div class="font-alpha" style="font-family:'Playfair Display',serif">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</div>
+      <div class="font-meta">
+        <div class="font-meta-name">Playfair Display</div>
+        <div class="font-meta-use">Títulos · Logo · Destaques · Embalagens</div>
+      </div>
+    </div>
+    <div class="font-card rev d2">
+      <div class="font-specimen" style="font-family:'Montserrat',sans-serif;font-weight:300">Aa</div>
+      <div class="font-alpha" style="font-family:'Montserrat',sans-serif;font-weight:300">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</div>
+      <div class="font-meta">
+        <div class="font-meta-name">Montserrat</div>
+        <div class="font-meta-use">Corpo · Subtítulos · Labels · Interface</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 5 — EMBALAGENS
+══════════════════════════════════════════════════════════════════ -->
+<section id="embalagens" class="sec sec-pad" style="background:linear-gradient(135deg,#1A0800 0%,#0D0600 55%,#250E00 100%)">
+  <p class="eyebrow rev">Aplicações</p>
+  <h2 class="sec-title rev d1">Embalagens</h2>
+  <p class="rev d2" style="font-size:14px;color:var(--muted);margin-top:14px;max-width:600px">Cada embalagem é uma extensão da marca — premium, sustentável e memorável.</p>
+
+  <div class="emb-full rev d1">
+    <img src="APLICAÇÃO DA MARCA1.png" alt="Aplicação da Marca 1">
+  </div>
+  <div class="emb-full rev d2">
+    <img src="APLICAÇÃO DA MARCA.png" alt="Aplicação da Marca">
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 6 — PAPELARIA
+══════════════════════════════════════════════════════════════════ -->
+<section id="papelaria" class="sec sec-pad cardapio-sec">
+  <div class="cardapio-bg-glow"></div>
+
+  <div style="position:relative;z-index:1;text-align:center">
+    <p class="eyebrow rev">Aplicações</p>
+    <h2 class="sec-title rev d1">Cardápio</h2>
+    <p class="rev d2" style="font-size:14px;color:var(--muted);margin-top:14px">Design que comunica sabor antes mesmo da primeira mordida.</p>
+  </div>
+
+  <div class="cardapio-stage" id="cardapioStage">
+    <!-- Partículas douradas decorativas -->
+    <div class="cdp-particle cdp-p1"></div>
+    <div class="cdp-particle cdp-p2"></div>
+    <div class="cdp-particle cdp-p3"></div>
+    <div class="cdp-particle cdp-p4"></div>
+
+    <!-- Moldura decorativa -->
+    <div class="cdp-frame">
+      <span class="cdp-corner cdp-tl"></span>
+      <span class="cdp-corner cdp-tr"></span>
+      <span class="cdp-corner cdp-bl"></span>
+      <span class="cdp-corner cdp-br"></span>
+      <img src="cardapio.png" alt="Cardápio Doce Triunfo" class="cdp-img" id="cdpImg">
+    </div>
+
+    <p class="cdp-caption">Cardápio Oficial · Design Premium · Doce Triunfo</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 7 — SOCIAL MEDIA
+══════════════════════════════════════════════════════════════════ -->
+<section id="social" class="sec sec-pad" style="background:var(--dark)">
+  <div style="position:relative;z-index:1;text-align:center">
+    <p class="eyebrow rev">Presença Digital</p>
+    <h2 class="sec-title rev d1">Redes Sociais</h2>
+  </div>
+
+  <div class="emb-full rev d2">
+    <img src="redes sociais.png" alt="Redes Sociais Doce Triunfo">
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 8 — iFOOD & DELIVERY
+══════════════════════════════════════════════════════════════════ -->
+<section id="ifood" class="sec sec-pad" style="background:linear-gradient(180deg,#0D0600,#1A0800)">
+  <p class="eyebrow rev">Delivery & Digital</p>
+  <h2 class="sec-title rev d1">iFood & Entrega</h2>
+
+  <div class="ifood-layout">
+
+    <!-- iFood Phone -->
+    <div class="rev d2">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="ifood-app-screen">
+          <div class="ifood-hdr">
+            <div class="ifood-hdr-logo">ifood</div>
+            <div class="ifood-hdr-sub">Confeitarias perto de você</div>
+          </div>
+          <div class="ifood-search">Buscar doces, bolos...</div>
+          <div style="padding:10px 14px 4px;font-size:10px;font-weight:700;color:#333;font-family:-apple-system,sans-serif">Destaque</div>
+          <div class="ifood-card">
+            <div class="ifood-banner">
+              <span class="ifood-banner-txt">DT</span>
+            </div>
+            <div class="ifood-info">
+              <div class="ifood-name">Doce Triunfo Confeitaria</div>
+              <div class="ifood-meta">Confeitaria · Bolos · Doces Finos</div>
+              <div class="ifood-rating">4.9 · 30–45 min · Frete R$ 4,99</div>
+            </div>
+          </div>
+          <div class="ifood-cats">
+            <span class="ifood-cat">🎂 Bolos</span>
+            <span class="ifood-cat">🍬 Doces</span>
+            <span class="ifood-cat">🧁 Cupcakes</span>
+            <span class="ifood-cat">🍫 Trufas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delivery items -->
+    <div class="delivery-info">
+      <div class="delivery-row rev d3">
+        <div class="delivery-icon"><span>CAIXA<br>DELIVERY</span></div>
+        <div class="delivery-text">
+          <h4>Embalagem Delivery Premium</h4>
+          <p>Caixa personalizada com o logo em hot stamp dourado. Design protege o produto e eleva a experiência de unboxing.</p>
+        </div>
+      </div>
+      <div class="delivery-row rev d4">
+        <div class="delivery-icon"><span>SACOLA<br>TÉRMICA</span></div>
+        <div class="delivery-text">
+          <h4>Sacola Térmica Branded</h4>
+          <p>Sacola isotérmica com bordado da marca. Mantém frescor e temperatura ideal até a entrega.</p>
+        </div>
+      </div>
+      <div class="delivery-row rev d5">
+        <div class="delivery-icon"><span>CARTÃO<br>OBRIGADO</span></div>
+        <div class="delivery-text">
+          <h4>Cartão de Agradecimento</h4>
+          <p>Cada pedido acompanha um cartão artesanal assinado com mensagem personalizada e QR Code para avaliação.</p>
+        </div>
+      </div>
+      <div class="delivery-row rev d6">
+        <div class="delivery-icon"><span>LACRE<br>ADESIVO</span></div>
+        <div class="delivery-text">
+          <h4>Lacre de Segurança</h4>
+          <p>Adesivo personalizado com o emblema Doce Triunfo garante integridade e autenticidade do produto.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 9 — AMBIENTE & FACHADA
+══════════════════════════════════════════════════════════════════ -->
+<section id="ambiente" class="sec sec-pad" style="background:var(--dark2)">
+  <p class="eyebrow rev">Ponto de Venda</p>
+  <h2 class="sec-title rev d1">Fachada & Ambiente</h2>
+
+  <div class="amb-layout">
+
+    <!-- Fachada real -->
+    <div class="rev d2">
+      <img src="FAIXADA 1.png" alt="Fachada Doce Triunfo" style="width:100%;height:auto;display:block;border:1px solid rgba(201,133,10,.2);box-shadow:0 20px 60px rgba(0,0,0,.6)">
+      <p style="font-size:10px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-top:16px;text-align:center">Fachada · Aplicação da Identidade</p>
+    </div>
+
+    <!-- Application list -->
+    <div class="app-list">
+      <div class="app-item rev d3">
+        <div class="app-dot"></div>
+        <div class="app-text">
+          <h5>Placa de Fachada</h5>
+          <p>ACM escovado com letras caixa iluminadas em dourado. Luminoso LED quente para visibilidade noturna.</p>
+        </div>
+      </div>
+      <div class="app-item rev d4">
+        <div class="app-dot"></div>
+        <div class="app-text">
+          <h5>Toldo Brandado</h5>
+          <p>Lona de algodão marrom com listras douradas e logo serigrafado. Proteção solar e identidade visual externa.</p>
+        </div>
+      </div>
+      <div class="app-item rev d5">
+        <div class="app-dot"></div>
+        <div class="app-text">
+          <h5>Sinalização Interna</h5>
+          <p>Placas e displays em acrílico dourado para cardápio, preços e comunicação interna.</p>
+        </div>
+      </div>
+      <div class="app-item rev d6">
+        <div class="app-dot"></div>
+        <div class="app-text">
+          <h5>Uniforme da Equipe</h5>
+          <p>Avental marrom com bordado do emblema em amarelo dourado. Touca combinando com acabamento premium.</p>
+        </div>
+      </div>
+      <div class="app-item rev" style="transition-delay:.7s">
+        <div class="app-dot"></div>
+        <div class="app-text">
+          <h5>Vitrine & Displays</h5>
+          <p>Porta-doces e suportes em acrílico transparente com base dourada para exposição dos produtos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 10 — ENCERRAMENTO
+══════════════════════════════════════════════════════════════════ -->
+<section id="encerramento" class="sec">
+  <div class="enc-glow"></div>
+
+  <div class="enc-cnt">
+    <div class="enc-logo-wrap rev-scale">
+      <img src="LOGOTIPO SEM FUNDO - DOCE TRIUNFO.png" alt="Doce Triunfo" style="width:220px;height:auto;filter:drop-shadow(0 0 30px rgba(201,133,10,.6)) drop-shadow(0 0 70px rgba(242,201,76,.25));animation:glowPulse 3.5s ease-in-out infinite">
+    </div>
+
+    <h2 class="enc-title rev d1">Uma nova era<br><em>começa agora.</em></h2>
+    <p class="enc-sub rev d2">Identidade Visual · Doce Triunfo · 2024</p>
+    <div class="enc-divider rev d3"></div>
+
+    <div class="contacts rev d4">
+      <div class="contact-item">
+        <div class="contact-lbl">Instagram</div>
+        <div class="contact-val">@docetriunfo</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">WhatsApp</div>
+        <div class="contact-val">(11) 9 9999-8888</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">iFood</div>
+        <div class="contact-val">Doce Triunfo</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">Endereço</div>
+        <div class="contact-val">Rua das Flores, 142</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="copyright">© 2024 Doce Triunfo Confeitaria Artesanal · Todos os direitos reservados</p>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════════════ -->
+<script>
+(function(){
+
+  /* ─── PARTICLE SYSTEM ─────────────────────────────────────────── */
+  const canvas = document.getElementById('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resizeCanvas(){
+    const section = document.getElementById('manifesto');
+    canvas.width  = section.offsetWidth;
+    canvas.height = section.offsetHeight;
+  }
+
+  function createParticle(){
+    return {
+      x:     Math.random() * canvas.width,
+      y:     canvas.height + 10,
+      size:  Math.random() * 2 + 0.5,
+      speed: Math.random() * 0.6 + 0.2,
+      life:  0,
+      maxLife: Math.random() * 300 + 200,
+      drift: (Math.random() - 0.5) * 0.4
+    };
+  }
+
+  function drawParticles(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    if(particles.length < 55) particles.push(createParticle());
+    particles = particles.filter(p => p.life < p.maxLife);
+    particles.forEach(p => {
+      p.y    -= p.speed;
+      p.x    += p.drift;
+      p.life ++;
+      const alpha = p.life < 30 ? p.life/30 : p.life > p.maxLife-40 ? (p.maxLife-p.life)/40 : 0.75;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(242,201,76,${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(drawParticles);
+  }
+
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  drawParticles();
+
+  /* ─── SCROLL REVEAL ────────────────────────────────────────────── */
+  const revEls = document.querySelectorAll('.rev, .rev-scale');
+  const revObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('on'); revObs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revEls.forEach(el => revObs.observe(el));
+
+  /* ─── DOT NAV ACTIVE STATE ─────────────────────────────────────── */
+  const sections = document.querySelectorAll('section[id]');
+  const dots     = document.querySelectorAll('#dotNav a');
+
+  const navObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        dots.forEach(d => d.classList.remove('active'));
+        const active = document.querySelector(`#dotNav a[href="#${e.target.id}"]`);
+        if(active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => navObs.observe(s));
+
+  /* ─── SMOOTH DOT SCROLL ────────────────────────────────────────── */
+  dots.forEach(dot => {
+    dot.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(dot.getAttribute('href'));
+      if(target) target.scrollIntoView({ behavior:'smooth' });
+    });
+  });
+
+  /* ─── BUSINESS CARD TILT ───────────────────────────────────────── */
+  const bc = document.getElementById('bizCard');
+  if(bc){
+    bc.parentElement.addEventListener('mousemove', e => {
+      const rect = bc.parentElement.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width  - 0.5;
+      const y = (e.clientY - rect.top)  / rect.height - 0.5;
+      bc.style.transform = `rotateX(${-y*18}deg) rotateY(${x*22}deg)`;
+    });
+    bc.parentElement.addEventListener('mouseleave', () => {
+      bc.style.transform = 'rotateX(8deg) rotateY(-18deg)';
+    });
+  }
+
+  /* ─── KEYBOARD NAV ─────────────────────────────────────────────── */
+  const sectionIds = ['abertura','manifesto','identidade','embalagens','papelaria','social','ifood','ambiente','encerramento'];
+  let current = 0;
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'ArrowDown' || e.key === 'PageDown'){
+      e.preventDefault();
+      if(current < sectionIds.length - 1){ current++; document.getElementById(sectionIds[current]).scrollIntoView({behavior:'smooth'}); }
+    }
+    if(e.key === 'ArrowUp' || e.key === 'PageUp'){
+      e.preventDefault();
+      if(current > 0){ current--; document.getElementById(sectionIds[current]).scrollIntoView({behavior:'smooth'}); }
+    }
+  });
+
+  /* ─── VIDEO FALLBACK ───────────────────────────────────────────── */
+  const video = document.querySelector('.hero-video');
+  if(video) video.addEventListener('error', () => { video.style.display = 'none'; });
+
+  /* ─── HERO FADE — tempo + vídeo ────────────────────────────────── */
+  const heroCnt   = document.querySelector('.hero-cnt');
+  const statsBar  = document.querySelector('.stats-bar');
+  const scrollInd = document.querySelector('.scroll-ind');
+  const heroOver  = document.querySelector('.hero-over');
+
+  /* Adiciona transição suave em todos os elementos */
+  [heroCnt, statsBar, scrollInd, heroOver].forEach(el => {
+    if(el) el.style.transition = 'opacity 1.2s ease';
+  });
+
+  function applyHeroFade(ratio){
+    const r = Math.max(0, Math.min(1, ratio));
+    const out = 1 - r;
+    if(heroCnt)   heroCnt.style.opacity   = out;
+    if(statsBar)  statsBar.style.opacity  = out;
+    if(scrollInd) scrollInd.style.opacity = out;
+    /* overlay some quase completamente → vídeo fica nítido */
+    if(heroOver)  heroOver.style.opacity  = Math.max(out * 0.85, 0.04);
+  }
+
+  function resetHeroFade(){
+    applyHeroFade(0);
+  }
+
+  /* ── Controlado pelo vídeo ── */
+  const heroVideo = document.querySelector('.hero-video');
+  let videoWorking = false;
+
+  if(heroVideo){
+    heroVideo.addEventListener('canplay', () => { videoWorking = true; });
+
+    heroVideo.addEventListener('timeupdate', () => {
+      if(!heroVideo.duration) return;
+      const p = heroVideo.currentTime / heroVideo.duration;
+
+      if(p < 0.05){
+        /* Início do loop — reaparecer brevemente */
+        resetHeroFade();
+      } else if(p >= 0.55){
+        /* A partir de 55% do vídeo começa a sumir, some completamente a 92% */
+        const r = (p - 0.55) / 0.37;
+        applyHeroFade(r);
+      }
+    });
+  }
+
+  /* ── Fallback por timer (caso não haja vídeo ou ele não carregue) ── */
+  setTimeout(() => {
+    if(videoWorking) return; /* vídeo está rodando, ele controla */
+    /* Sem vídeo: começa a sumir após 5s, some em 3s */
+    let elapsed = 0;
+    const iv = setInterval(() => {
+      elapsed += 60;
+      applyHeroFade(elapsed / 3000);
+      if(elapsed >= 3000) clearInterval(iv);
+    }, 60);
+  }, 5000);
+
+  /* ─── CARDÁPIO REVEAL ──────────────────────────────────────────── */
+  const cdpImg = document.getElementById('cdpImg');
+  if(cdpImg){
+    const cdpObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ cdpImg.classList.add('cdp-on'); cdpObs.unobserve(cdpImg); }
+      });
+    }, { threshold: 0.25 });
+    cdpObs.observe(cdpImg);
+  }
+
+})();
+</script>
+</body>
+</html>
